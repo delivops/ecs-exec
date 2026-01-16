@@ -34,7 +34,7 @@ if not task_arn:
         sys.exit(1)
 
 # Execute command
-subprocess.run([
+os.execvp('aws', [
     'aws', 'ecs', 'execute-command',
     '--cluster', cluster,
     '--container', container,
